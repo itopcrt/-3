@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юбилей Даш-Моге</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#1a1a2e,#3a2f2f);
+    color:white;
+    text-align:center;
+}
+
+.container {
+    max-width:900px;
+    margin:50px auto;
+    padding:30px;
+}
+
+h1 {
+    font-size:60px;
+    color:gold;
+}
+
+.section {
+    margin:60px 0;
+}
+
+.card {
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:20px;
+    margin:20px;
+}
+
+button {
+    background:linear-gradient(45deg,gold,orange);
+    border:none;
+    padding:15px;
+    border-radius:30px;
+    width:100%;
+    font-size:18px;
+    cursor:pointer;
+}
+
+input,textarea {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+}
+
+#timer {
+    font-size:28px;
+    color:gold;
+}
+
+.fade {
+    animation:fade 2s;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container fade">
+    <h1>50-летний юбилей</h1>
+    <h2>Даш-Моге</h2>
+
+    <div class="section card">
+        <p>📅 11 июля 2026</p>
+        <p>⏰ 16:30</p>
+        <p>📍 Гранд-Холл, Кызыл</p>
+        <button onclick="map()">Открыть карту</button>
+    </div>
+
+    <div class="section card">
+        <h3>До события:</h3>
+        <div id="timer"></div>
+    </div>
+
+    <div class="section card">
+        <h3>Подтвердите участие</h3>
+        <input id="name" placeholder="Имя">
+        <input id="phone" placeholder="Телефон">
+        <textarea id="msg" placeholder="Пожелания"></textarea>
+        <button onclick="send()">Отправить</button>
+    </div>
+</div>
+
+<script>
+const date = new Date("July 11, 2026 16:00:00").getTime();
+
+setInterval(()=>{
+    let now = new Date().getTime();
+    let d = date - now;
+
+    let days = Math.floor(d/(1000*60*60*24));
+    let h = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    let m = Math.floor((d%(1000*60*60))/(1000*60));
+
+    document.getElementById("timer").innerHTML =
+        days+" дней "+h+" часов "+m+" минут";
+},1000);
+
+function send(){
+    let name = document.getElementById("name").value;
+    alert("Спасибо, "+name+"! 🎉");
+}
+
+function map(){
+    window.open("https://maps.google.com?q=Кызыл Каа-Хем 106");
+}
+</script>
+
+</body>
+</html>
